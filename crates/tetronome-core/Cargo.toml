@@ -1,0 +1,8 @@
+[package]
+name = "tetronome-core"
+description = "Platform-independent clock, click and counter logic for Tetronome"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]

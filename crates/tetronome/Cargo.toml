@@ -1,0 +1,21 @@
+[package]
+name = "tetronome"
+description = "Precision multi-cue metronome"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+default-run = "tetronome"
+
+[features]
+# Build and statically link SDL3 from source instead of using the system
+# library. Used on CI and for Windows/macOS builds.
+vendored-sdl = ["sdl3/build-from-source-static"]
+
+[dependencies]
+tetronome-core.workspace = true
+sdl3.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+# Desktop portal (Wayland global shortcuts), blocking API on its own thread.
+zbus = "5"

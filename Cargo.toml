@@ -1,0 +1,12 @@
+[workspace]
+resolver = "3"
+members = ["crates/tetronome-core", "crates/tetronome"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+tetronome-core = { path = "crates/tetronome-core" }
+sdl3 = "0.20.0"
