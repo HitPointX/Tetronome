@@ -73,8 +73,8 @@ Additional decisions made while building:
 
 ## Environment notes
 
-- The README names hitarch (CachyOS) as the dev machine. Work so far has happened on a SteamOS box inside an Arch **distrobox named `tetronome-dev`** (Rust stable, SDL3 from Arch repos). Run builds with `distrobox enter tetronome-dev -- cargo build`.
-- Phase 3 rumble work should still move to hitarch or run outside Steam: under Steam, Steam Input grabs the evdev node.
+- The README names a CachyOS desktop as the dev machine. Work so far has happened on a SteamOS box inside an Arch **distrobox named `tetronome-dev`** (Rust stable, SDL3 from Arch repos). Run builds with `distrobox enter tetronome-dev -- cargo build`.
+- Phase 3 rumble work should still move to the CachyOS desktop or run outside Steam: under Steam, Steam Input grabs the evdev node.
 - Build and test: `distrobox enter tetronome-dev -- cargo test`. SDL loads its backends at runtime, so the container also needs `libpipewire libpulse` (audio) and `wayland libxkbcommon libdecor mesa vulkan-radeon libx11 libxcursor libxrandr libxi libxss` (window).
 - Settings: `~/.config/tetronome/settings.conf` (XDG), `%APPDATA%\Tetronome`, `~/Library/Application Support/Tetronome`. Set `XDG_CONFIG_HOME` to test without touching yours.
 - App: `cargo run --release -- [--headless] [INTERVAL]`. Use the window (click, Space, keys 1–0) or the terminal commands (`?` lists them). `--capture SECS PATH` saves the app's own frame.

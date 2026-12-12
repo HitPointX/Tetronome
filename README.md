@@ -320,9 +320,9 @@ Every control reachable without a pointer. Context menu via Menu key or Shift+F1
 
 ## Platform Matrix and Known Landmines
 
-### Linux (first build target, hitarch)
+### Linux (first build target)
 
-- Development happens on **hitarch (CachyOS)**, not stmbox. SteamOS has a read-only rootfs, and Steam Input grabs the evdev node and presents a virtual Xbox 360 pad, which is the exact layer we need raw access to. stmbox becomes the deploy and validation target once it works.
+- Development happens on a **standard desktop Linux distro (CachyOS)**, not SteamOS. SteamOS has a read-only rootfs, and Steam Input grabs the evdev node and presents a virtual Xbox 360 pad, which is the exact layer we need raw access to. SteamOS becomes the deploy and validation target once it works.
 - evdev force feedback requires a udev rule or membership in the `input` group, and **fails silently** otherwise.
 - Flatpak builds need `--device=input`.
 - Permission failure and genuine no-rumble-support look identical to the app. The test rumble button must distinguish them.
